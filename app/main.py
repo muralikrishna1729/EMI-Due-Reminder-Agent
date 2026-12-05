@@ -2,6 +2,7 @@ import hmac
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Depends, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import func, select
@@ -21,7 +22,14 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="EMI Due Reminder Agent", lifespan=lifespan)
+app = FastAPI(title="EMI Due Reminder Agent")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=config.FRONTEND_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "X-API-Key"],
+)
 
 
 @app.get("/health")
