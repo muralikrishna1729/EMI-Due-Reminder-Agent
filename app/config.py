@@ -13,6 +13,16 @@ STT_MODEL = os.getenv("GROQ_STT_MODEL", "whisper-large-v3-turbo")
 STT_LANGUAGE = os.getenv("GROQ_STT_LANGUAGE", "en")
 STT_NO_SPEECH_MAX = 0.6   # drop segments the model thinks are not speech
 
+# Comma-separated browser origins allowed to call this API.
+FRONTEND_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "FRONTEND_ORIGINS",
+        "https://emi-due-reminder-agent.pages.dev",
+    ).split(",")
+    if origin.strip()
+]
+
 # A customer may place the conversation on hold once while finding verification details.
 HOLD_SECONDS = max(1, int(os.getenv("HOLD_SECONDS", "120")))
 MAX_HOLDS = max(0, int(os.getenv("MAX_HOLDS", "1")))
