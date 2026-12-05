@@ -206,7 +206,7 @@ The primary HTTP routes include:
 | `GET` | `/dispositions` | Read disposition events; requires `X-API-Key` |
 | `WS` | `/ws/pcm/{session_id}` | Receive PCM frames; requires the configured token query parameter |
 
-Use the live [Swagger UI]((https://emi-due-reminder-api.onrender.com/docs)) for request schemas and response models. The `/health` route currently reports application status; it is not a full database or external-provider readiness check.
+Use the live [Swagger UI](https://emi-due-reminder-api.onrender.com/docs) for request schemas and response models. The `/health` route currently reports application status; it is not a full database or external-provider readiness check.
 
 ### Start a text conversation
 
