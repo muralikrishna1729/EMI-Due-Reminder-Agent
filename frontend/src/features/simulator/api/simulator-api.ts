@@ -1,3 +1,4 @@
+import { apiUrl } from '../../../lib/api-client'
 import type { AgentState, StartConversationResponse, TextTurnResponse } from '../types/simulator-types'
 
 const REQUEST_TIMEOUT_MS = 20_000
@@ -18,7 +19,7 @@ export class SimulatorApiError extends Error {
 }
 
 export async function startConversation(accountId: string): Promise<StartConversationResponse> {
-  const payload = await post('/api/calls', { account_id: accountId.trim().toUpperCase() })
+  const payload = await post('/calls', { account_id: accountId.trim().toUpperCase() })
 
   if (!isStartConversationResponse(payload)) {
     throw new SimulatorApiError('uncertain', 'The server returned an incomplete session response.')
@@ -32,7 +33,7 @@ export async function startConversation(accountId: string): Promise<StartConvers
 }
 
 export async function submitTextTurn(sessionId: string, text: string): Promise<TextTurnResponse> {
-  const payload = await post(`/api/calls/${encodeURIComponent(sessionId)}/turn`, { text })
+  const payload = await post(`/calls/${encodeURIComponent(sessionId)}/turn`, { text })
 
   if (!isTextTurnResponse(payload)) {
     throw new SimulatorApiError('uncertain', 'The server returned an incomplete turn response.')
@@ -52,7 +53,7 @@ async function post(path: string, body: Record<string, string>): Promise<unknown
   const timeout = globalThis.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
 
   try {
-    const response = await fetch(path, {
+    const response = await fetch(apiUrl(path), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
